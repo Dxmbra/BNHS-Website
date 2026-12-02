@@ -122,7 +122,6 @@
           <h4 id="siteTitle" style="color: var(--gold-accent); margin-bottom: 0.5rem; font-size: 1.1rem">
             BNHS Site 1 (Madlawon / Dancalan)
           </h4>
-          <p id="siteDesc" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem"></p>
           <div style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-light)">
             <span id="siteArea">Area: Madlawon / Dancalan, Bulusan, Sorsogon</span>
           </div>
@@ -183,15 +182,13 @@
       const siteData = {
         site1: {
           title: "BNHS Site 1 (Madlawon / Dancalan)",
-          desc: "",
           area: "Area: Madlawon / Dancalan, Bulusan, Sorsogon",
           query: "Bulusan National High School Madlawon Dancalan Bulusan Sorsogon"
         },
         site2: {
           title: "BNHS Site 2 (Looban / Dapdap)",
-          desc: "",
           area: "Area: Looban / Dapdap, Bulusan, Sorsogon",
-          query: "Bulusan National High School Looban Dapdap Bulusan Sorsogon"
+          query: "12.7529076,124.1352757"
         }
       };
 
@@ -199,7 +196,6 @@
         activeSite = siteKey;
         const data = siteData[siteKey];
         document.getElementById("siteTitle").textContent = data.title;
-        document.getElementById("siteDesc").textContent = data.desc;
         document.getElementById("siteArea").textContent = data.area;
 
         const btn1 = document.getElementById("btnSite1");
