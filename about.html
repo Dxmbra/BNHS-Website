@@ -13,7 +13,7 @@
         <img src="images/logo.png" alt="BNHS Logo" class="logo-img" />
         <div class="brand-text">
           <span class="school-name">Bulusan National High School</span>
-          <span class="tagline">Excellence &bull; Integrity &bull; Service</span>
+          <span class="tagline">Learning Today, Leading Tomorrow!</span>
         </div>
       </div>
 
@@ -29,24 +29,23 @@
 
     <section class="hero-sub">
       <h1>About Our School</h1>
-      <p>Learn more about our heritage, mission, and the core values that guide our learning community.</p>
+      <p>Our school, our second home. Committed to quality education and responsible learner development.</p>
     </section>
 
     <main class="container">
       <h2 class="section-title">Our Identity &amp; Heritage</h2>
       <div class="card-grid">
         <article class="card">
-          <h3>Our History</h3>
+          <h3>Our Heritage &amp; Mission</h3>
           <p>
-            Bulusan National High School has a proud tradition of nurturing youth in Sorsogon, equipping generations of
-            students with academic foundation and strong community values.
+            Bulusan National High School is an educational institution in Bulusan, Sorsogon, committed to promoting
+            academic excellence, creativity, leadership, and teamwork.
           </p>
         </article>
         <article class="card">
-          <h3>Mission &amp; Vision</h3>
+          <h3>School Motto</h3>
           <p>
-            To provide quality, equitable, and culture-based education that empowers learners to reach their full
-            potential and contribute meaningfully to society.
+            <b>"Basta Bulusanon, sa puso't isip oragon."</b>
           </p>
         </article>
         <article class="card">
@@ -54,6 +53,120 @@
           <p>
             Guided by our pillars of <strong>Excellence</strong> in learning, <strong>Integrity</strong> in character,
             and <strong>Service</strong> to community and country.
+          </p>
+        </article>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 4rem">Campus Facilities</h2>
+      <div class="card" style="overflow-x: auto; padding: 1.5rem">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; color: var(--text-light)">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-glass); color: var(--gold-accent)">
+              <th style="padding: 12px">Facility</th>
+              <th style="padding: 12px">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid rgba(116, 198, 157, 0.15)">
+              <td style="padding: 12px; font-weight: 600">Computer Laboratory</td>
+              <td style="padding: 12px; color: var(--text-muted)">Provides ICT learning experiences.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(116, 198, 157, 0.15)">
+              <td style="padding: 12px; font-weight: 600">Library</td>
+              <td style="padding: 12px; color: var(--text-muted)">Provides books and learning resources.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(116, 198, 157, 0.15)">
+              <td style="padding: 12px; font-weight: 600">Science Laboratory</td>
+              <td style="padding: 12px; color: var(--text-muted)">Supports scientific experiments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 4rem">Campus Locations &amp; Directions</h2>
+      <div class="card" style="text-align: center; padding: 2.5rem 1.5rem">
+        <h3 style="color: var(--gold-accent); margin-bottom: 1rem">Find Our Campuses</h3>
+        <p
+          style="
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+          ">
+          Bulusan National High School operates across two main locations. Select a site below to view details and get
+          instant turn-by-turn directions from your current location!
+        </p>
+
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 2rem">
+          <button type="button" id="btnSite1" class="btn btn-primary" onclick="selectSite('site1')">
+            Site 1: Madlawon / Dancalan
+          </button>
+          <button type="button" id="btnSite2" class="btn btn-secondary" onclick="selectSite('site2')">
+            Site 2: Looban / Dapdap
+          </button>
+        </div>
+
+        <div
+          id="siteInfoBox"
+          style="
+            background: rgba(16, 29, 21, 0.65);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 1.5rem auto;
+            text-align: left;
+          ">
+          <h4 id="siteTitle" style="color: var(--gold-accent); margin-bottom: 0.5rem; font-size: 1.1rem">
+            BNHS Site 1 (Madlawon / Dancalan)
+          </h4>
+          <p id="siteDesc" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem">
+            Main administrative campus featuring primary academic classrooms, laboratories, and school offices.
+          </p>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-light)">
+            <span id="siteArea">Area: Madlawon / Dancalan, Bulusan, Sorsogon</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          onclick="openDirections()"
+          style="background: linear-gradient(135deg, #52b788, #1b4332); color: white">
+          🗺️ Get Directions From My Location
+        </button>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 4rem">School Activities &amp; Events</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Co-Curricular Events</h3>
+          <p>
+            We actively host the <strong>Sports Festival</strong>, <strong>Science and Technology Fair</strong>, and
+            annual <strong>Intramurals</strong> to foster teamwork and talent.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Community &amp; Traditions</h3>
+          <p>
+            Our calendar features <strong>Community Outreach Programs</strong> and our grand
+            <strong>School Foundation Day</strong> celebration.
+          </p>
+        </article>
+        <article class="card">
+          <h3>External Links</h3>
+          <p>
+            Learn more about national educational standards by visiting the
+            <a
+              href="https://www.deped.gov.ph/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: var(--gold-accent)"
+              >Department of Education (DepEd)</a
+            >
+            official portal.
           </p>
         </article>
       </div>
@@ -65,5 +178,66 @@
       </p>
       <p>&copy; 2026 Bulusan National High School. All rights reserved.</p>
     </footer>
+
+    <script>
+      let activeSite = "site1";
+
+      const siteData = {
+        site1: {
+          title: "BNHS Site 1 (Madlawon / Dancalan)",
+          desc: "Main administrative campus featuring primary academic classrooms, laboratories, and school offices.",
+          area: "Area: Madlawon / Dancalan, Bulusan, Sorsogon",
+          query: "Bulusan National High School Madlawon Dancalan Bulusan Sorsogon"
+        },
+        site2: {
+          title: "BNHS Site 2 (Looban / Dapdap)",
+          desc: "Secondary campus wing accommodating additional classes, specialized learning areas, and student activity grounds.",
+          area: "Area: Looban / Dapdap, Bulusan, Sorsogon",
+          query: "Bulusan National High School Looban Dapdap Bulusan Sorsogon"
+        }
+      };
+
+      function selectSite(siteKey) {
+        activeSite = siteKey;
+        const data = siteData[siteKey];
+        document.getElementById("siteTitle").textContent = data.title;
+        document.getElementById("siteDesc").textContent = data.desc;
+        document.getElementById("siteArea").textContent = data.area;
+
+        const btn1 = document.getElementById("btnSite1");
+        const btn2 = document.getElementById("btnSite2");
+
+        if (siteKey === "site1") {
+          btn1.className = "btn btn-primary";
+          btn2.className = "btn btn-secondary";
+        } else {
+          btn1.className = "btn btn-secondary";
+          btn2.className = "btn btn-primary";
+        }
+      }
+
+      function openDirections() {
+        const destination = encodeURIComponent(siteData[activeSite].query);
+
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            function (position) {
+              const lat = position.coords.latitude;
+              const lng = position.coords.longitude;
+              const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${destination}`;
+              window.open(mapsUrl, "_blank");
+            },
+            function () {
+              const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${destination}`;
+              window.open(mapsUrl, "_blank");
+            },
+            { timeout: 10000 }
+          );
+        } else {
+          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${destination}`;
+          window.open(mapsUrl, "_blank");
+        }
+      }
+    </script>
   </body>
 </html>
