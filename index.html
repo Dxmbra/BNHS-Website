@@ -67,15 +67,23 @@
             <span class="chat-header-status"><span class="status-dot"></span> Staff Inquiry Support</span>
           </div>
           <div class="chat-header-actions">
+            <button type="button" class="chat-control-btn" onclick="clearChatHistory()" title="Clear History">
+              &#128465;
+            </button>
             <button type="button" class="chat-control-btn" onclick="toggleMinimizeChat()" title="Minimize">_</button>
-            <button type="button" class="chat-control-btn" id="maxBtn" onclick="toggleMaximizeChat()" title="Maximize">&#x25A2;</button>
+            <button type="button" class="chat-control-btn" id="maxBtn" onclick="toggleMaximizeChat()" title="Maximize">
+              &#x25A2;
+            </button>
             <button type="button" class="chat-control-btn" onclick="toggleStaffChat()" title="Close">&times;</button>
           </div>
         </div>
         <div class="chat-messages" id="chatMessages">
           <div class="chat-msg staff">
             <img src="images/logo.png" alt="BNHS Logo" class="chat-staff-avatar" />
-            <span>Magandang araw! Welcome to Bulusan National High School. How can our staff help you with enrollment or school concerns today?</span>
+            <span
+              >Magandang araw! Welcome to Bulusan National High School. How can our staff help you with enrollment or
+              school concerns today?</span
+            >
           </div>
         </div>
         <div class="chat-quick-replies">
@@ -89,6 +97,7 @@
         </div>
         <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
           <input type="text" class="chat-input" id="chatInput" placeholder="Type your inquiry..." required />
+
           <button type="submit" class="chat-send-btn">Send</button>
         </form>
         <a href="https://m.me/OfficialBNHSpage" target="_blank" rel="noopener noreferrer" class="chat-messenger-link"
@@ -107,134 +116,6 @@
       <p>&copy; 2026 Bulusan National High School. All rights reserved.</p>
     </footer>
 
-    <script>
-      function toggleStaffChat() {
-        const box = document.getElementById("staffChatBox");
-        box.classList.toggle("open");
-        if (box.classList.contains("open")) {
-          document.getElementById("chatInput").focus();
-        }
-      }
-
-      function openStaffChat() {
-        const box = document.getElementById("staffChatBox");
-        box.classList.add("open");
-        document.getElementById("chatInput").focus();
-      }
-
-      function toggleMaximizeChat() {
-        const box = document.getElementById("staffChatBox");
-        box.classList.toggle("maximized");
-      }
-
-      function toggleMinimizeChat() {
-        const box = document.getElementById("staffChatBox");
-        box.classList.remove("open");
-        box.classList.remove("maximized");
-      }
-
-      function appendMessage(text, sender) {
-        const container = document.getElementById("chatMessages");
-        const msg = document.createElement("div");
-        msg.className = "chat-msg " + sender;
-        
-        if (sender === "staff") {
-          const avatar = document.createElement("img");
-          avatar.src = "images/logo.png";
-          avatar.alt = "BNHS Logo";
-          avatar.className = "chat-staff-avatar";
-          
-          const textSpan = document.createElement("span");
-          textSpan.textContent = text;
-          
-          msg.appendChild(avatar);
-          msg.appendChild(textSpan);
-        } else {
-          msg.textContent = text;
-        }
-
-        container.appendChild(msg);
-        container.scrollTop = container.scrollHeight;
-      }
-
-      function getStaffReply(query) {
-        const q = query.toLowerCase();
-        if (q.includes("requirement") || q.includes("enroll")) {
-          return "For enrollment, please prepare your PSA Birth Certificate, SF9 (Report Card), Good Moral Certificate, and accomplished Learner Enrollment Survey Form (LESF). You may visit the BNHS Registrar Office or message our official Facebook page for schedule details.";
-        }
-        if (
-          q.includes("track") ||
-          q.includes("strand") ||
-          q.includes("stem") ||
-          q.includes("abm") ||
-          q.includes("humss") ||
-          q.includes("tvl")
-        ) {
-          return "BNHS offers Junior High School (Grades 7–10) and Senior High School under the Academic Track (STEM, ABM, HUMSS) and the Technical-Vocational-Livelihood (TVL) Track.";
-        }
-        if (q.includes("schedule") || q.includes("office") || q.includes("time")) {
-          return "The BNHS Admin and Registrar Offices are open Monday to Friday, from 8:00 AM to 5:00 PM.";
-        }
-        return "Thank you for your message! Our admissions staff has noted your concern. For faster live assistance from a staff member, you can also click the Messenger link below to chat directly with our official page.";
-      }
-
-      function sendQuickInquiry(topic) {
-        appendMessage(topic, "user");
-        setTimeout(function () {
-          appendMessage(getStaffReply(topic), "staff");
-        }, 450);
-      }
-
-      function handleChatSubmit(event) {
-        event.preventDefault();
-        const input = document.getElementById("chatInput");
-        const text = input.value.trim();
-        if (!text) return;
-        appendMessage(text, "user");
-        input.value = "";
-        setTimeout(function () {
-          appendMessage(getStaffReply(text), "staff");
-        }, 450);
-      }
-
-      // Drag and Drop implementation for Chat Box header
-      const chatBox = document.getElementById("staffChatBox");
-      const chatHeader = document.getElementById("chatHeader");
-      let isDragging = false;
-      let startX, startY, initialLeft, initialTop;
-
-      chatHeader.addEventListener("mousedown", function (e) {
-        if (chatBox.classList.contains("maximized")) return;
-        isDragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        
-        const rect = chatBox.getBoundingClientRect();
-        chatBox.style.left = rect.left + "px";
-        chatBox.style.top = rect.top + "px";
-        chatBox.style.bottom = "auto";
-        chatBox.style.right = "auto";
-        
-        initialLeft = rect.left;
-        initialTop = rect.top;
-        
-        document.addEventListener("mousemove", onMouseMove);
-        document.addEventListener("mouseup", onMouseUp);
-      });
-
-      function onMouseMove(e) {
-        if (!isDragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        chatBox.style.left = (initialLeft + dx) + "px";
-        chatBox.style.top = (initialTop + dy) + "px";
-      }
-
-      function onMouseUp() {
-        isDragging = false;
-        document.removeEventListener("mousemove", onMouseMove);
-        document.removeEventListener("mouseup", onMouseUp);
-      }
-    </script>
+    <script src="js/main.js"></script>
   </body>
 </html>
