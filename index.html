@@ -61,17 +61,21 @@
 
     <div class="chat-widget">
       <div class="chat-box" id="staffChatBox">
-        <div class="chat-header">
+        <div class="chat-header" id="chatHeader">
           <div class="chat-header-info">
             <span class="chat-header-title">BNHS Enrollment &amp; Help Desk</span>
             <span class="chat-header-status"><span class="status-dot"></span> Staff Inquiry Support</span>
           </div>
-          <button type="button" class="chat-close-btn" onclick="toggleStaffChat()">&times;</button>
+          <div class="chat-header-actions">
+            <button type="button" class="chat-control-btn" onclick="toggleMinimizeChat()" title="Minimize">_</button>
+            <button type="button" class="chat-control-btn" id="maxBtn" onclick="toggleMaximizeChat()" title="Maximize">&#x25A2;</button>
+            <button type="button" class="chat-control-btn" onclick="toggleStaffChat()" title="Close">&times;</button>
+          </div>
         </div>
         <div class="chat-messages" id="chatMessages">
           <div class="chat-msg staff">
-            Magandang araw! Welcome to Bulusan National High School. How can our staff help you with enrollment or
-            school concerns today?
+            <img src="images/logo.png" alt="BNHS Logo" class="chat-staff-avatar" />
+            <span>Magandang araw! Welcome to Bulusan National High School. How can our staff help you with enrollment or school concerns today?</span>
           </div>
         </div>
         <div class="chat-quick-replies">
@@ -105,19 +109,50 @@
 
     <script>
       function toggleStaffChat() {
-        document.getElementById("staffChatBox").classList.toggle("open");
+        const box = document.getElementById("staffChatBox");
+        box.classList.toggle("open");
+        if (box.classList.contains("open")) {
+          document.getElementById("chatInput").focus();
+        }
       }
 
       function openStaffChat() {
-        document.getElementById("staffChatBox").classList.add("open");
+        const box = document.getElementById("staffChatBox");
+        box.classList.add("open");
         document.getElementById("chatInput").focus();
+      }
+
+      function toggleMaximizeChat() {
+        const box = document.getElementById("staffChatBox");
+        box.classList.toggle("maximized");
+      }
+
+      function toggleMinimizeChat() {
+        const box = document.getElementById("staffChatBox");
+        box.classList.remove("open");
+        box.classList.remove("maximized");
       }
 
       function appendMessage(text, sender) {
         const container = document.getElementById("chatMessages");
         const msg = document.createElement("div");
         msg.className = "chat-msg " + sender;
-        msg.textContent = text;
+        
+        if (sender === "staff") {
+          const avatar = document.createElement("img");
+          avatar.src = "images/logo.png";
+          avatar.alt = "BNHS Logo";
+          avatar.className = "chat-staff-avatar";
+          
+          const textSpan = document.createElement("span");
+          textSpan.textContent = text;
+          
+          msg.appendChild(avatar);
+          msg.appendChild(textSpan);
+        } else {
+          msg.textContent = text;
+        }
+
         container.appendChild(msg);
         container.scrollTop = container.scrollHeight;
       }
@@ -160,6 +195,45 @@
         setTimeout(function () {
           appendMessage(getStaffReply(text), "staff");
         }, 450);
+      }
+
+      // Drag and Drop implementation for Chat Box header
+      const chatBox = document.getElementById("staffChatBox");
+      const chatHeader = document.getElementById("chatHeader");
+      let isDragging = false;
+      let startX, startY, initialLeft, initialTop;
+
+      chatHeader.addEventListener("mousedown", function (e) {
+        if (chatBox.classList.contains("maximized")) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        
+        const rect = chatBox.getBoundingClientRect();
+        chatBox.style.left = rect.left + "px";
+        chatBox.style.top = rect.top + "px";
+        chatBox.style.bottom = "auto";
+        chatBox.style.right = "auto";
+        
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        
+        document.addEventListener("mousemove", onMouseMove);
+        document.addEventListener("mouseup", onMouseUp);
+      });
+
+      function onMouseMove(e) {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        chatBox.style.left = (initialLeft + dx) + "px";
+        chatBox.style.top = (initialTop + dy) + "px";
+      }
+
+      function onMouseUp() {
+        isDragging = false;
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
       }
     </script>
   </body>
